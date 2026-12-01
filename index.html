@@ -9,44 +9,23 @@
    CONFIGURACIÓN — lo único que hay que tocar para otro restaurante
    ===================================================================== */
 window.CONFIG = {
-  nombre: {               // texto o { ca, es, en }
-    ca: "El vostre restaurant",
-    es: "Tu restaurante",
-    en: "Your restaurant"
-  },
-  lema: {
-    ca: "Cuina mediterrània de mercat",
-    es: "Cocina mediterránea de mercado",
-    en: "Mediterranean market cuisine"
-  },
-  direccion: "Carrer Major, 1",
-  telefono: "+34 600 00 00 00",          // teléfono de ejemplo
-
-  // URL de la hoja publicada como CSV (Archivo › Compartir › Publicar en la web › CSV).
-  // Vacía = se usa directamente el archivo de respaldo.
-  urlHoja: "",
-  urlRespaldo: "carta-muestra.csv",
-
-  muestra: true,                         // banda "Muestra · platos y precios de ejemplo"
-  idiomaPorDefecto: "ca",                // si el navegador no está en ca/es/en
-
+  nombre: "Can Garbinet",                // provisional, restaurante inventado
+  lema: { ca: "Cuina de mar i brasa", es: "Cocina de mar y brasa", en: "Cooking from sea and grill" },
+  direccion: "",
+  telefono: "",
+  urlHoja: "https://docs.google.com/spreadsheets/d/11SjJF4skAGolBD7-pADxcNGISPsEw32ZZQkTMh76pg4/export?format=csv&gid=2119887373",  // hoja de Google (cualquiera con el enlace puede leerla)
+  urlRespaldo: "carta.csv",
+  muestra: true,                         // banda de ejemplo
+  credito: { texto: { ca: "Carta de mostra feta per aritz.es", es: "Carta de muestra hecha por aritz.es", en: "Sample menu by aritz.es" }, url: { ca: "https://aritz.es/ca/carta-digital-restaurants/", es: "https://aritz.es/carta-digital-restaurantes/", en: "https://aritz.es/carta-digital-restaurantes/" } },
+  idiomaPorDefecto: "ca",
+  portada: "fotos/terrassa.webp",        // foto de portada; vacía = sin foto
+  // dibujo de cada sección (nombre de la sección en catalán, sin acentos); vacío = sin dibujos
+  dibujos: { avui_a_la_pissarra: "peix", per_picar: "olives", de_lhort: "tomaquet", arrossos_i_fideus: "arros", mar_i_brasa: "pop", postres: "postres", begudes: "vermut", vins: "vi" },
   colores: {
-    claro: {
-      fondo: "#F5EFE3", superficie: "#FBF8F1", texto: "#24211C", suave: "#5A5244",
-      acento: "#953F1F", sobreacento: "#FFFFFF", secundario: "#4B582B",
-      linea: "#DDD3C1", banda: "#953F1F", bandatexto: "#FFFFFF"
-    },
-    oscuro: {   // se aplica si el móvil está en modo oscuro
-      fondo: "#191815", superficie: "#22201C", texto: "#F2ECE0", suave: "#C3B9A7",
-      acento: "#E8A07C", sobreacento: "#191815", secundario: "#B9C48E",
-      linea: "#3A362F", banda: "#E8A07C", bandatexto: "#191815"
-    }
+    claro: { fondo: "#FAF4E9", superficie: "#FFFBF3", destacado: "#F0E3CE", texto: "#2A1712", suave: "#6A5347", acento: "#A8321A", sobreacento: "#FFFFFF", secundario: "#6A5347", linea: "#E2D3BE", barra: "#2A1712", sobrebarra: "#FAF4E9" },
+    oscuro: { fondo: "#1E1310", superficie: "#2C1E19", destacado: "#34241D", texto: "#F7ECDD", suave: "#CDB9A8", acento: "#F0946F", sobreacento: "#1E1310", secundario: "#CDB9A8", linea: "#4A362D", barra: "#34241D", sobrebarra: "#F7ECDD" }
   },
-  fuentes: {
-    titulos: "'Fraunces', Georgia, 'Times New Roman', serif",
-    texto: "'Source Sans 3', 'Segoe UI', Roboto, system-ui, sans-serif",
-    googleFonts: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap"
-  }
+  fuentes: { titulos: "'DM Serif Display', Georgia, serif", texto: "'Figtree', system-ui, sans-serif", googleFonts: "" }
 };
 /* ===================================================================== */
 
@@ -68,6 +47,10 @@ window.CONFIG = {
 </script>
 <meta name="color-scheme" content="light dark">
 <style>
+@font-face { font-family: 'DM Serif Display'; src: url(fuentes/dm-serif-display-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Figtree'; font-weight: 400; src: url(fuentes/figtree-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Figtree'; font-weight: 600; src: url(fuentes/figtree-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Figtree'; font-weight: 700; src: url(fuentes/figtree-latin-700-normal.woff2) format('woff2'); font-display: swap; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h, 6rem) + .75rem); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -80,42 +63,38 @@ body {
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 
-/* ---------- barra fija ---------- */
+/* ---------- barra fija: idioma arriba, secciones debajo ---------- */
 .topbar { position: sticky; top: 0; z-index: 10; background: var(--fondo); border-bottom: 1px solid var(--linea); }
-.band {
-  background: var(--banda); color: var(--bandatexto); text-align: center;
-  font-size: .9375rem; font-weight: 700; letter-spacing: .02em; line-height: 1.3;
-  padding: .35rem 1rem;
+.util { background: var(--barra); color: var(--sobrebarra); display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 0 max(1rem, calc((100% - 44rem) / 2 + 1rem)); }
+.band { font-size: .875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lang { flex: none; display: flex; align-items: center; }
+.globo { width: 1rem; height: 1rem; margin-right: .25rem; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .8; }
+.lang button {
+  font: 400 .875rem/1 var(--f-txt); background: none; border: 0; color: inherit; cursor: pointer;
+  min-height: 2.75rem; padding: 0 .45rem; opacity: .8; text-underline-offset: .3em; text-decoration-thickness: 2px;
 }
-.band[hidden] { display: none; }
-.bar { display: flex; align-items: center; gap: .5rem; max-width: 44rem; margin: 0 auto; padding: .5rem 1rem; }
+.lang button:last-child { padding-right: 0; }
+.lang button[aria-pressed="true"] { font-weight: 700; opacity: 1; text-decoration-line: underline; }
+.util :focus-visible { outline-color: var(--sobrebarra); outline-offset: -4px; }
 .secs {
-  flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
-          mask-image: linear-gradient(to right, #000 85%, transparent);
+  max-width: 44rem; margin: 0 auto; overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+          mask-image: linear-gradient(to right, #000 88%, transparent);
 }
 .secs::-webkit-scrollbar { display: none; }
 .secs.fin { -webkit-mask-image: none; mask-image: none; }
-.secs ul { display: flex; gap: .375rem; list-style: none; margin: 0; padding: 0 2rem 0 0; }
+.secs ul { display: flex; list-style: none; margin: 0; padding: 0 2rem 0 0; width: max-content; }
 .secs a {
-  display: block; white-space: nowrap; text-decoration: none;
-  font-size: 1rem; font-weight: 600; line-height: 1.25;
-  padding: .6rem .9rem; border-radius: 999px; border: 1px solid var(--linea); color: var(--texto);
+  display: flex; align-items: center; min-height: 3.25rem; white-space: nowrap; text-decoration: none;
+  font-size: 1.0625rem; font-weight: 700; color: var(--texto); padding: 0 .9rem;
 }
-.secs a[aria-current="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobreacento); }
-.lang { flex: none; display: flex; border: 1px solid var(--linea); border-radius: 999px; padding: 2px; }
-.lang button {
-  font: 700 .9375rem/1 var(--f-txt); letter-spacing: .03em;
-  background: none; border: 0; color: var(--suave); cursor: pointer;
-  min-width: 2.5rem; min-height: 2.5rem; padding: 0 .5rem; border-radius: 999px;
-}
-.lang button[aria-pressed="true"] { background: var(--texto); color: var(--fondo); }
+.secs a[aria-current="true"] { background: var(--acento); color: var(--sobreacento); }
 
 /* ---------- cabecera ---------- */
 .hero { text-align: center; padding: 2.25rem 1rem 1rem; max-width: 44rem; margin: 0 auto; position: relative; }
-.hero h1 { font: 600 clamp(2.25rem, 10vw, 3.25rem)/1.05 var(--f-tit); margin: 0; letter-spacing: -.01em; overflow-wrap: break-word; }
+.hero h1 { font: 600 clamp(3rem, 14vw, 5rem)/1 var(--f-tit); margin: 0; letter-spacing: -.01em; overflow-wrap: break-word; }
 .hero .lema { margin: .5rem 0 0; color: var(--suave); font-size: 1rem; }
-.orn { display: block; width: 7.5rem; height: 1.5rem; margin: 1rem auto 0; color: var(--acento); }
+.orn { display: none; width: 7.5rem; height: 1.5rem; margin: 1rem auto 0; color: var(--acento); }
 .print-btn {
   margin-top: 1rem; font: 600 1rem var(--f-txt); color: var(--texto); background: var(--superficie);
   border: 1px solid var(--linea); border-radius: 999px; padding: .55rem 1.1rem; cursor: pointer;
@@ -138,8 +117,8 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
 }
 .sec h2::after { content: ""; flex: 1; height: 1px; background: var(--linea); min-width: 1.5rem; }
 .dishes { list-style: none; margin: 0; padding: 0; }
-.dish { padding: .95rem 0; border-bottom: 1px solid var(--linea); }
-.dish:last-child { border-bottom: 0; }
+.dish { padding: .95rem 0; }
+.dish + .dish { border-top: 1px solid var(--linea); }
 .dish-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .dish-name { margin: 0; font: 600 1.125rem/1.3 var(--f-txt); overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .dish-price {
@@ -162,6 +141,65 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
 .al-names[hidden] { display: none; }
 .ico { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+/* ---------- piezas de esta plantilla ---------- */
+.hero { padding-top: 1.75rem; }
+.hero h1, .sec h2, main .legend h2, footer.foot .nom { font-weight: 400; }
+.hero .lema { font-size: 1.125rem; }
+.portada { position: relative; height: clamp(240px, 30vw, 420px); overflow: hidden; background: var(--linea); }
+.portada[hidden] { display: none; }
+.portada img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero { padding-top: 1.75rem; }
+.escena { display: block; width: 100%; height: clamp(215px, 20vw, 300px); }
+.sec h2 img { order: 1; flex: none; width: 5rem; height: 5rem; }
+.sec.dia h2 img { width: 5.5rem; height: 5.5rem; margin: 0 -.25rem -.25rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ola.a { animation: ola 7s ease-in-out infinite alternate; }
+  .ola.b { animation: ola 9s ease-in-out infinite alternate-reverse; }
+  .barca { transform-origin: 330px 165px; animation: mece 4.5s ease-in-out infinite alternate; }
+  .sol { animation: sale 1.6s ease-out both; }
+  .salto { transform-origin: 505px 190px; animation: salta 6s ease-in-out infinite; }
+  .gaviotas { animation: ola 11s ease-in-out infinite alternate; }
+}
+@keyframes ola { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+@keyframes mece { from { transform: rotate(-3deg) translateY(1px); } to { transform: rotate(3deg) translateY(-3px); } }
+@keyframes sale { from { transform: translateY(70px); } to { transform: none; } }
+@keyframes salta { 0%, 55%, 100% { transform: translateY(70px) rotate(25deg); } 72% { transform: none; } 80% { transform: translateY(2px) rotate(-6deg); } }
+.con-foto:not(.abierta) { position: relative; padding-left: 6.5rem; min-height: 7.4rem; }
+.foto { position: absolute; left: 0; top: 1.05rem; width: 5.5rem; aspect-ratio: 1; margin: 0; padding: 0; border: 0; border-radius: .6rem; overflow: hidden; background: var(--linea); cursor: zoom-in; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto::after { content: "+"; position: absolute; right: .3rem; bottom: .3rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--barra); color: var(--sobrebarra); font: 700 1.125rem/1.4rem var(--f-txt); text-align: center; }
+/* mismo ancho de texto abierta y cerrada: las líneas no se recolocan al moverse */
+@media screen { .abierta .dish-name, .abierta .dish-desc, .abierta .extra span:first-child, .abierta .dish-meta { margin-right: 6.5rem; } }
+.abierta .foto { position: relative; left: auto; top: auto; display: block; width: 100%; aspect-ratio: 3 / 2; margin: .25rem 0 .9rem; border-radius: .75rem; cursor: zoom-out; }
+.abierta .foto::after { content: "\2212"; right: .6rem; bottom: .6rem; width: 2rem; height: 2rem; line-height: 1.85rem; font-size: 1.375rem; }
+.precios { flex: none; display: flex; gap: .9rem; text-align: right; }
+.precios .dish-price { min-width: 0; }
+.dish-price small { display: block; font-weight: 600; font-size: .8125rem; color: var(--suave); line-height: 1.2; }
+.precio-texto { font-weight: 600; font-size: 1rem; white-space: normal; max-width: 8rem; }
+.extra { margin: .3rem 0 0; display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; color: var(--acento); }
+.extra span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sin-al { font-size: .9375rem; color: var(--suave); }
+.grupo { margin: 1.1rem 0 0; font: 700 .9375rem/1.3 var(--f-txt); letter-spacing: .02em; color: var(--secundario); }
+.sec.dia { margin-top: 1.25rem; padding: .5rem 1.25rem .75rem; background: var(--destacado); border-radius: .75rem; }
+.sec.dia { --linea: color-mix(in srgb, var(--suave) 35%, transparent); }
+.sec.dia h2 { justify-content: space-between; }
+.sec.vinos .dish { padding: .65rem 0; }
+.revisar { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 2px solid #B3261E; border-radius: .75rem; background: var(--superficie); }
+.revisar h2 { margin: 0 0 .5rem; font-size: 1.125rem; }
+
+@media screen {
+  .sec:not(.dia) { margin-top: 3.25rem; padding-top: 1.25rem; position: relative; }
+  .sec:not(.dia)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--acento);
+    -webkit-mask: url(dibujos/filete.webp) left center / 672px 10px repeat-x; mask: url(dibujos/filete.webp) left center / 672px 10px repeat-x; }
+  /* papel sobre toda la carta */
+  body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url(dibujos/papel.webp) 0 0 / 100px 100px; opacity: .7; }
+  .sec h2 { font-size: clamp(2.25rem, 9.5vw, 3.25rem); line-height: 1.02; letter-spacing: -.01em; justify-content: space-between; margin: 0 0 .5rem; text-wrap: balance; }
+  .sec h2::after { display: none; }
+  .sec h2 img, .sec.dia h2 img { width: clamp(5.5rem, 24vw, 7.5rem); height: auto; margin: 0; }
+  .sec.dia { padding-top: 1rem; }
+  .grupo { margin-top: 1.75rem; font-size: 1.125rem; color: var(--acento); }
+}
+
 /* ---------- pie ---------- */
 .legend { margin: 2.5rem 0 0; padding: 1.25rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: .75rem; }
 .legend h2 { font: 600 1.375rem/1.2 var(--f-tit); margin: 0 0 .25rem; }
@@ -181,38 +219,48 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
 .aviso p { margin: .25rem 0; }
 .aviso a { display: inline-block; margin-top: .75rem; font-size: 1.375rem; font-weight: 700; color: var(--texto); }
 
-/* ---------- impresión ---------- */
-@page { size: A4; margin: 15mm; }
+/* ---------- impresión: A4 a dos columnas ---------- */
+@page { size: A4; margin: 11mm 13mm; }
 @media print {
-  :root { --fondo:#fff; --superficie:#fff; --texto:#000; --suave:#333; --acento:#6e2c14; --secundario:#3c4722; --linea:#bbb; --banda:#fff; --bandatexto:#000; }
-  html { scroll-padding-top: 0; }
-  body { font-size: 10pt; line-height: 1.35; background: #fff; }
+  :root { --fondo: #fff; --superficie: #fff; --texto: #2A1712; --suave: #55433a; --acento: #A8321A; --secundario: #55433a; --linea: #d8cbb8; --destacado: #F0E3CE; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 8.6pt; line-height: 1.28; background: #fff; }
   .topbar { position: static; border: 0; }
-  .band { border: 1.5pt solid #000; border-radius: 3pt; font-size: 9.5pt; padding: 3pt; }
-  .bar, .print-btn, .secs, .lang, .status { display: none !important; }
-  .hero { padding: 4mm 0 0; }
-  .hero h1 { font-size: 26pt; }
-  .hero .lema { font-size: 10.5pt; }
-  .orn { margin-top: 2mm; }
+  .util { background: none; color: var(--texto); padding: 0; justify-content: center; border-bottom: 1.2pt solid var(--acento); }
+  .band { font-size: 8pt; padding: 0 0 1.5mm; }
+  .sec h2 img, .sec.dia h2 img { width: 9mm; height: 9mm; margin: 0; }
+  .escena, .foto, .portada { display: none; }
+  .con-foto:not(.abierta) { padding-left: 0; min-height: 0; }
+  .lang, .secs, .print-btn, .status, .al-names, .legend .hint, .revisar { display: none !important; }
+  .hero { padding: 3mm 0 2mm; }
+  .hero h1 { font-size: 25pt; }
+  .hero .lema { font-size: 10pt; margin-top: 1mm; }
   main, .hero, .foot { max-width: none; padding-left: 0; padding-right: 0; }
-  .sec { padding-top: 2mm; }
-  .sec h2 { font-size: 15pt; margin: 2mm 0 0; break-after: avoid; page-break-after: avoid; }
-  .dish { padding: 1.4mm 0; break-inside: avoid; page-break-inside: avoid; }
-  .dish-name { font-size: 11pt; }
-  .dish-price { font-size: 11pt; }
-  .dish-meta { margin-top: .6mm; }
-  .dish-desc { margin-top: .4mm; }
-  .tag { font-size: 8.5pt; }
-  .ico { width: 13pt; height: 13pt; }
-  .al-names { display: none !important; }
-  .legend { margin-top: 4mm; padding: 3mm 4mm; break-inside: avoid; page-break-inside: avoid; border-radius: 0; }
-  .legend h2 { font-size: 13pt; }
-  .legend .hint { display: none; }
-  .legend ul { grid-template-columns: repeat(5, 1fr); gap: 1.2mm 3mm; font-size: 9pt; }
-  .consulta { font-size: 9.5pt; margin-top: 2mm; padding-top: 2mm; }
-  .foot { padding: 2.5mm 0 0; font-size: 9pt; break-inside: avoid; }
-  .foot p, .foot .nom, .foot .nota { display: inline; font: inherit; margin: 0; }
-  .foot .nom { font-weight: 700; }
+  main { columns: 2; column-gap: 9mm; }
+  .sec { padding-top: 1mm; }
+  .sec.vinos { column-span: all; break-before: page; columns: 2; column-gap: 9mm; }
+  .sec.vinos h2 { column-span: all; }
+  .legend { column-span: all; }
+  .sec h2 { font-size: 13pt; margin: 1.5mm 0 0; break-after: avoid; }
+  .sec.dia { margin-top: 0; padding: 1.5mm 3.5mm 2mm; border-radius: 2mm; break-inside: avoid; }
+  .dish, .sec.vinos .dish { padding: 1mm 0; break-inside: avoid; border: 0; }
+  .dish-name { font-size: 9.4pt; }
+  .dish-price, .precio-texto { font-size: 9pt; }
+  .dish-price small { display: inline; font-size: 7.4pt; margin-right: 1mm; }
+  .precios { gap: 2.5mm; }
+  .dish-desc, .extra { margin-top: .2mm; }
+  .dish-meta { margin-top: .3mm; gap: 0 1.5mm; }
+  .tag { font-size: 7pt; padding: 0 1.2mm; }
+  .sin-al { font-size: 7.4pt; }
+  .ico { width: 10.5pt; height: 10.5pt; }
+  .al-btn { padding: 0; }
+  .grupo { margin-top: 1.5mm; font-size: 8.4pt; break-after: avoid; }
+  .legend { margin-top: 3mm; padding: 2.5mm 3mm; break-inside: avoid; border-radius: 2mm; }
+  .legend h2 { font-size: 11pt; margin-bottom: 1mm; }
+  .legend ul { grid-template-columns: repeat(3, 1fr); gap: .6mm 2mm; font-size: 7.4pt; }
+  .consulta { font-size: 7.8pt; margin-top: 1.5mm; padding-top: 1.5mm; }
+  .foot { padding: 2mm 0 0; font-size: 7.8pt; }
+  .foot p, footer.foot .nom, .foot .nota { display: inline; font: inherit; margin: 0; }
   .foot p + p::before { content: " · "; }
   .foot a { text-decoration: none; }
 }
@@ -239,22 +287,23 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
 </svg>
 
 <header class="topbar" id="topbar">
-  <div class="band" id="band" hidden></div>
-  <div class="bar">
-    <nav class="secs" id="secs" aria-label="Seccions"><ul id="secs-list"></ul></nav>
+  <div class="util">
+    <span class="band" id="band"></span>
     <div class="lang" id="lang" role="group" aria-label="Idioma">
-      <button type="button" data-l="ca" lang="ca" aria-label="Català">CA</button>
-      <button type="button" data-l="es" lang="es" aria-label="Español">ES</button>
-      <button type="button" data-l="en" lang="en" aria-label="English">EN</button>
+      <svg class="globo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/></svg>
+      <button type="button" data-l="ca" lang="ca">Català</button>
+      <button type="button" data-l="es" lang="es">Castellano</button>
+      <button type="button" data-l="en" lang="en">English</button>
     </div>
   </div>
+  <nav class="secs" id="secs" aria-label="Seccions"><ul id="secs-list"></ul></nav>
 </header>
 
+<div class="portada" id="portada" hidden></div>
 <div class="hero">
   <h1 id="nombre"></h1>
   <p class="lema" id="lema"></p>
-  <svg class="orn" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
-  <button type="button" class="print-btn" id="print" hidden></button>
+    <button type="button" class="print-btn" id="print" hidden></button>
 </div>
 
 <main id="carta" aria-live="polite">
@@ -262,6 +311,16 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
 </main>
 
 <footer class="foot" id="foot"></footer>
+
+<svg class="escena" viewBox="-400 0 1600 238" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g class="sol"><image href="dibujos/mar-sol.webp" x="312" y="62" width="176" height="176" preserveAspectRatio="none"/></g>
+  <g class="gaviotas"><image href="dibujos/mar-gaviotas.webp" x="252" y="18" width="310" height="62" preserveAspectRatio="none"/></g>
+  <g class="ola a"><image href="dibujos/mar-ola1.webp" x="-560" y="132" width="960.5" height="108" preserveAspectRatio="none"/><image href="dibujos/mar-ola1.webp" x="400" y="132" width="960" height="108" preserveAspectRatio="none"/></g>
+  <g class="barca"><image href="dibujos/mar-barca.webp" x="266" y="54" width="128" height="122" preserveAspectRatio="none"/></g>
+  <g class="ola b"><image href="dibujos/mar-ola2.webp" x="-600" y="154" width="1000.5" height="86" preserveAspectRatio="none"/><image href="dibujos/mar-ola2.webp" x="400" y="154" width="1000" height="86" preserveAspectRatio="none"/></g>
+  <g class="salto"><image href="dibujos/mar-pez.webp" x="458" y="108" width="104" height="72" preserveAspectRatio="none"/></g>
+  <g class="ola a"><image href="dibujos/mar-ola3.webp" x="-600" y="176" width="960.5" height="64" preserveAspectRatio="none"/><image href="dibujos/mar-ola3.webp" x="360" y="176" width="960" height="64" preserveAspectRatio="none"/></g>
+</svg>
 
 <noscript><p style="text-align:center;padding:2rem 1rem">Cal JavaScript per veure la carta · Se necesita JavaScript para ver la carta · JavaScript is needed to view the menu.</p></noscript>
 
@@ -273,37 +332,37 @@ var LANGS = ['ca', 'es', 'en'];
 
 var T = {
   ca: {
-    titol: 'Carta', muestra: "Mostra · plats i preus d'exemple", cargando: 'Carregant la carta…',
+    titol: 'Carta', muestra: "Mostra", mercado: 'segons mercat', hoy: 'avui', sinal: 'Al·lèrgens: pregunta al personal', ninguno: 'Cap dels 14 al·lèrgens', verFoto: 'Veure la foto', cerrarFoto: 'Amagar la foto', f: { copa: 'copa', botella: 'ampolla', media: '½ ració', racion: 'ració', tapa: 'tapa', cl: '50 cl', l: '1 l', persona: 'per persona' }, cargando: 'Carregant la carta…',
     secciones: 'Seccions de la carta', idioma: 'Idioma', imprimir: 'Imprimir',
     alergenos: 'Al·lèrgens', leyenda: "Llegenda d'al·lèrgens",
     pista: "Toca les icones d'un plat per veure'n els al·lèrgens.",
     consulta: "Si tens alguna al·lèrgia o intolerància alimentària, pregunta al nostre personal abans de demanar: t'informarem amb detall de cada plat.",
     iva: 'Preus en euros, IVA inclòs.', tel: 'Telèfon',
-    errT: "No hem pogut carregar la carta", errP: "Demana-la al nostre personal o truca'ns:",
+    errT: "No hem pogut carregar la carta", errP: "Demana-la al nostre personal.",
     respaldo: "No s'ha pogut llegir el full de càlcul: es mostra la còpia local.",
     tags: { vegano: 'Vegà', vegetariano: 'Vegetarià', picante: 'Picant' },
     al: { gluten: 'Gluten', crustaceos: 'Crustacis', huevo: 'Ou', pescado: 'Peix', cacahuete: 'Cacauets', soja: 'Soja', lacteos: 'Llet i derivats', frutos_cascara: 'Fruits de closca', apio: 'Api', mostaza: 'Mostassa', sesamo: 'Sèsam', sulfitos: 'Sulfits', altramuces: 'Tramussos', moluscos: 'Mol·luscs' }
   },
   es: {
-    titol: 'Carta', muestra: 'Muestra · platos y precios de ejemplo', cargando: 'Cargando la carta…',
+    titol: 'Carta', muestra: 'Muestra', mercado: 'según mercado', hoy: 'hoy', sinal: 'Alérgenos: pregunta al personal', ninguno: 'Ninguno de los 14 alérgenos', verFoto: 'Ver la foto', cerrarFoto: 'Ocultar la foto', f: { copa: 'copa', botella: 'botella', media: '½ ración', racion: 'ración', tapa: 'tapa', cl: '50 cl', l: '1 l', persona: 'por persona' }, cargando: 'Cargando la carta…',
     secciones: 'Secciones de la carta', idioma: 'Idioma', imprimir: 'Imprimir',
     alergenos: 'Alérgenos', leyenda: 'Leyenda de alérgenos',
     pista: 'Toca los iconos de un plato para ver sus alérgenos.',
     consulta: 'Si tienes alguna alergia o intolerancia alimentaria, pregunta a nuestro personal antes de pedir: te informaremos con detalle de cada plato.',
     iva: 'Precios en euros, IVA incluido.', tel: 'Teléfono',
-    errT: 'No hemos podido cargar la carta', errP: 'Pídela a nuestro personal o llámanos:',
+    errT: 'No hemos podido cargar la carta', errP: 'Pídela a nuestro personal.',
     respaldo: 'No se ha podido leer la hoja de cálculo: se muestra la copia local.',
     tags: { vegano: 'Vegano', vegetariano: 'Vegetariano', picante: 'Picante' },
     al: { gluten: 'Gluten', crustaceos: 'Crustáceos', huevo: 'Huevo', pescado: 'Pescado', cacahuete: 'Cacahuetes', soja: 'Soja', lacteos: 'Lácteos', frutos_cascara: 'Frutos de cáscara', apio: 'Apio', mostaza: 'Mostaza', sesamo: 'Sésamo', sulfitos: 'Sulfitos', altramuces: 'Altramuces', moluscos: 'Moluscos' }
   },
   en: {
-    titol: 'Menu', muestra: 'Sample · example dishes and prices', cargando: 'Loading the menu…',
+    titol: 'Menu', muestra: 'Sample', mercado: 'market price', hoy: 'today', sinal: 'Allergens: please ask our staff', ninguno: 'None of the 14 allergens', verFoto: 'Show photo', cerrarFoto: 'Hide photo', f: { copa: 'glass', botella: 'bottle', media: '½ portion', racion: 'portion', tapa: 'tapa', cl: '50 cl', l: '1 l', persona: 'per person' }, cargando: 'Loading the menu…',
     secciones: 'Menu sections', idioma: 'Language', imprimir: 'Print',
     alergenos: 'Allergens', leyenda: 'Allergen key',
     pista: "Tap a dish's icons to see its allergens.",
     consulta: "If you have a food allergy or intolerance, please ask our staff before ordering — we'll gladly tell you exactly what's in each dish.",
     iva: 'Prices in euros, VAT included.', tel: 'Phone',
-    errT: "We couldn't load the menu", errP: 'Please ask our staff or call us:',
+    errT: "We couldn't load the menu", errP: 'Please ask our staff.',
     respaldo: "The spreadsheet couldn't be read: showing the local copy.",
     tags: { vegano: 'Vegan', vegetariano: 'Vegetarian', picante: 'Spicy' },
     al: { gluten: 'Gluten', crustaceos: 'Crustaceans', huevo: 'Eggs', pescado: 'Fish', cacahuete: 'Peanuts', soja: 'Soy', lacteos: 'Milk', frutos_cascara: 'Tree nuts', apio: 'Celery', mostaza: 'Mustard', sesamo: 'Sesame', sulfitos: 'Sulphites', altramuces: 'Lupin', moluscos: 'Molluscs' }
@@ -324,7 +383,7 @@ var TAG_ALIAS = { vegana: 'vegano', vegan: 'vegano', vega: 'vegano', vegetariana
 
 var $ = function (id) { return document.getElementById(id); };
 var SVGNS = 'http://www.w3.org/2000/svg';
-var lang, data = null, usedFallback = false, lastLoad = 0;
+var avisos = [], lang, data = null, usedFallback = false, lastLoad = 0;
 
 /* ---------- utilidades ---------- */
 function store(k, v) {
@@ -349,15 +408,17 @@ function icon(code) {
 function pick(o) { return o[lang] || o.ca || o.es || o.en || ''; }
 function t(k) { return T[lang][k]; }
 
+// Devuelve null (vacío), {n, plus}, {mercado} o {texto}. Nunca descarta en silencio lo que no entiende.
 function parsePrice(s) {
-  s = String(s || '').replace(/[€\s ]/g, '').replace(/eur$/i, '');
+  s = String(s || '').trim();
   if (!s) return null;
-  var c = s.lastIndexOf(','), p = s.lastIndexOf('.');
-  if (c > -1 && p > -1) s = c > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
-  else s = s.replace(',', '.');
-  var n = parseFloat(s);
-  return isFinite(n) ? n : null;
+  if (/^(segons|seg[uú]n|market|mercat|mercado|s\/?m$)/i.test(s)) return { mercado: true };
+  var c = s.replace(/[€\s\u00a0]/g, '').replace(/eur$/i, '');
+  if (/^\+?\d+([.,]\d{1,2})?$/.test(c)) return { n: parseFloat(c.replace('+', '').replace(',', '.')), plus: c[0] === '+' };
+  return { texto: s };
 }
+var FORMATOS = { copa_botella: ['copa', 'botella'], media_racion: ['media', 'racion'], tapa_racion: ['tapa', 'racion'], '50cl_1l': ['cl', 'l'], botella: ['botella'], copa: ['copa'], persona: ['persona'], pizarra: [] };
+function fmt(p) { return p.mercado ? t('mercado') : p.texto != null ? p.texto : (p.plus ? '+' : '') + fmtPrice(p.n); }
 function fmtPrice(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
 
 /* ---------- CSV (comillas, comas y saltos de línea dentro de los campos) ---------- */
@@ -392,7 +453,7 @@ function toModel(rows) {
   var head = rows[0].map(norm);
   if (!head.some(function (h) { return /^nombre_(ca|es|en)$/.test(h); })) throw new Error('Cabecera no reconocida');
   var ix = {}; head.forEach(function (h, i) { if (!(h in ix)) ix[h] = i; });
-  var sections = [], byKey = {}, prevSec = null;
+  var sections = [], byKey = {}, prevSec = null; avisos = [];
   for (var r = 1; r < rows.length; r++) {
     var row = rows[r];
     var get = function (k) { var i = ix[k]; return i == null ? '' : String(row[i] || '').replace(/\r\n?/g, '\n').trim(); };
@@ -401,16 +462,17 @@ function toModel(rows) {
     var sec = tri('seccion');
     if (!sec.ca && !sec.es && !sec.en) sec = prevSec || { ca: '', es: '', en: '' }; else prevSec = sec;
     var key = norm(sec.ca || sec.es || sec.en) || '_';
-    if (!byKey[key]) { byKey[key] = { name: sec, items: [] }; sections.push(byKey[key]); }
+    if (!byKey[key]) { byKey[key] = { name: sec, tipo: norm(get('tipo_seccion')), items: [] }; sections.push(byKey[key]); }
     var name = tri('nombre');
     if (!name.ca && !name.es && !name.en) continue;
     var vis = norm(get('visible'));
     if (vis === 'no' || vis === 'false' || vis === '0') continue;
-    var al = [], tags = [];
+    var al = [], tags = [], malo = false, ninguno = false, quien = name.ca || name.es || name.en;
     get('alergenos').split(/[,;]/).forEach(function (a) {
       a = norm(a); a = AL_ALIAS[a] || a;
       if (!a) return;
-      if (AL.indexOf(a) < 0) { console.warn('Alérgeno desconocido:', a); return; }
+      if (a === 'ninguno' || a === 'cap' || a === 'none') { ninguno = true; return; }
+      if (AL.indexOf(a) < 0) { malo = true; avisos.push(quien + ': alérgeno desconocido «' + a + '»'); return; }
       if (al.indexOf(a) < 0) al.push(a);
     });
     al.sort(function (a, b) { return AL.indexOf(a) - AL.indexOf(b); });
@@ -418,7 +480,15 @@ function toModel(rows) {
       g = norm(g); g = TAG_ALIAS[g] || g;
       if (TAGS.indexOf(g) > -1 && tags.indexOf(g) < 0) tags.push(g);
     });
-    byKey[key].items.push({ name: name, desc: tri('desc'), price: parsePrice(get('precio')), al: al, tags: tags });
+    var raw = get('precio'), raw2 = get('precio_2');
+    var m = !raw2 && raw.match(/^([\d.,]+)\s*€?\s*[\/–-]\s*([\d.,]+)\s*€?$/);   // «3,50/4,20» en una sola celda
+    if (m) { raw = m[1]; raw2 = m[2]; }
+    var p1 = parsePrice(raw), p2 = parsePrice(raw2), fo = norm(get('formato'));
+    [p1, p2].forEach(function (p) { if (p && p.texto) avisos.push(quien + ': precio que no se entiende «' + p.texto + '»'); });
+    if (fo && !FORMATOS[fo]) { avisos.push(quien + ': formato desconocido «' + fo + '»'); fo = ''; }
+    if (!al.length && !ninguno && !malo) avisos.push(quien + ': sin alérgenos rellenados');
+    if (ninguno && al.length) { malo = true; avisos.push(quien + ': dice «ninguno» y además lleva alérgenos'); }
+    byKey[key].items.push({ name: name, desc: tri('desc'), p1: p1, p2: p2, formato: fo, extra: tri('extra'), extraP: parsePrice(get('extra_precio')), grupo: get('grupo'), foto: /^[\w-]+\.(webp|jpe?g|png)$/i.test(get('foto')) ? get('foto') : '', al: al, pedir: malo || (!al.length && !ninguno), ninguno: ninguno, tags: tags });
   }
   sections = sections.filter(function (s) { return s.items.length; });
   if (!sections.length) throw new Error('Sin platos visibles');
@@ -469,7 +539,9 @@ function renderChrome() {
   var nom = typeof C.nombre === 'string' ? C.nombre : pick(C.nombre);
   document.title = nom + ' · ' + t('titol');
   var band = $('band');
-  band.hidden = !C.muestra; band.textContent = t('muestra');
+  band.textContent = C.muestra ? t('muestra') : nom;
+  var po = $('portada');
+  if (C.portada && po.hidden) { var pi = el('img'); pi.alt = ''; pi.width = 1600; pi.height = 1000; pi.onerror = function () { po.hidden = true; }; pi.src = C.portada; po.prepend(pi); po.hidden = false; }
   $('nombre').textContent = nom;
   $('lema').textContent = pick(C.lema || {});
   $('secs').setAttribute('aria-label', t('secciones'));
@@ -485,19 +557,82 @@ function renderChrome() {
   var f = $('foot'); f.replaceChildren();
   f.appendChild(el('p', 'nom', nom));
   if (C.direccion) f.appendChild(el('p', null, C.direccion));
-  var tp = el('p'); tp.append(t('tel') + ': '); tp.appendChild(telLink()); f.appendChild(tp);
+  if (C.telefono) { var tp = el('p'); tp.append(t('tel') + ': '); tp.appendChild(telLink()); f.appendChild(tp); }
   if (data) f.appendChild(el('p', 'nota', t('iva')));
+  if (C.credito) { var cr = el('p'), cl = el('a', null, pick(C.credito.texto)); cl.href = typeof C.credito.url === 'string' ? C.credito.url : pick(C.credito.url); cl.target = '_top'; cr.appendChild(cl); f.appendChild(cr); }
   if (data && usedFallback) f.appendChild(el('p', 'nota', t('respaldo')));
+}
+
+/* ---------- foto desplegable ----------
+   Se mide cerrada y abierta, y se anima solo con transform, clip-path y opacity (no recalcula la página en cada fotograma). */
+function grande(img, foto) {                    // la foto grande solo se descarga al tocarla
+  if (img._g) return img._g;
+  var g = new Image(); g.src = 'fotos/' + foto;
+  var lista = (g.decode ? g.decode() : new Promise(function (r) { g.onload = r; })).then(function () { img.onerror = null; img.src = g.src; }).catch(function () {});
+  return (img._g = Promise.race([lista, new Promise(function (r) { setTimeout(r, 350); })]));
+}
+function mueve(li, foto, abre) {
+  var fin = function () { li.classList.toggle('abierta', abre); delete li.dataset.mueve; };
+  if (!foto.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+  li.dataset.mueve = '1';
+  li.classList.remove('abierta');
+  var textos = [];
+  Array.prototype.forEach.call(li.children, function (d) { if (d === foto) return; if (/dish-head|extra/.test(d.className)) textos.push.apply(textos, d.children); else if (d.childNodes.length) textos.push(d); });
+  var mide = function () { return textos.map(function (d) { var r = d.getBoundingClientRect(); return { x: d.previousElementSibling && d.parentNode !== li ? r.right : r.left, y: r.top }; }); };
+  var h0 = li.offsetHeight, c = foto.getBoundingClientRect(), t0 = mide();
+  li.classList.add('abierta');
+  var h1 = li.offsetHeight, a = foto.getBoundingClientRect(), dif = h1 - h0, t1 = mide();
+  var e = c.height / a.height, lado = Math.max(0, (a.width - c.width / e) / 2);
+  var debajo = [], n = li;
+  while (n && n !== document.body) { for (var x = n.nextElementSibling; x; x = x.nextElementSibling) if (x.tagName !== 'SCRIPT') debajo.push(x); n = n.parentElement; }
+  var opc = { duration: abre ? 420 : 320, easing: 'cubic-bezier(.22,.8,.24,1)', direction: abre ? 'normal' : 'reverse', fill: 'both' };
+  if (!abre) opc.easing = 'cubic-bezier(.6,0,.5,.3)';
+  foto.style.zIndex = 2; foto.style.transformOrigin = '0 0';
+  var todas = [foto.animate([
+    { transform: 'translate(' + (c.left - a.left - lado * e) + 'px,' + (c.top - a.top) + 'px) scale(' + e + ')', clipPath: 'inset(0 ' + lado + 'px round ' + 9.6 / e + 'px)' },
+    { transform: 'none', clipPath: 'inset(0 0 round 12px)' }], opc)];
+  debajo.forEach(function (d) { todas.push(d.animate([{ transform: 'translateY(' + -dif + 'px)' }, { transform: 'none' }], opc)); });
+  textos.forEach(function (d, k) { todas.push(d.animate([{ transform: 'translate(' + (t0[k].x - t1[k].x) + 'px,' + (t0[k].y - t1[k].y) + 'px)' }, { transform: 'none' }], opc)); });
+  Promise.all(todas.map(function (t) { return t.finished; })).catch(function () {}).then(function () {
+    fin(); todas.forEach(function (t) { t.cancel(); }); foto.style.zIndex = foto.style.transformOrigin = '';
+  });
 }
 
 function renderDish(it) {
   var li = el('li', 'dish');
+  if (it.foto) {
+    li.classList.add('con-foto');
+    var fb = el('button', 'foto'), fi = el('img'), ver = function (a) { fb.setAttribute('aria-expanded', String(a)); fb.setAttribute('aria-label', t(a ? 'cerrarFoto' : 'verFoto') + ': ' + pick(it.name)); };
+    fb.type = 'button'; ver(false);
+    fi.alt = ''; fi.loading = 'lazy'; fi.width = fi.height = 176; fi.src = 'fotos/mini/' + it.foto;
+    fi.onerror = function () { fb.remove(); li.classList.remove('con-foto'); };
+    fb.appendChild(fi);
+    fb.addEventListener('pointerdown', function () { grande(fi, it.foto); });
+    fb.addEventListener('click', function () {
+      if (li.dataset.mueve) return;
+      var abre = !li.classList.contains('abierta');
+      ver(abre);
+      if (abre) { li.dataset.mueve = '1'; grande(fi, it.foto).then(function () { mueve(li, fb, true); }); }
+      else mueve(li, fb, false);
+    });
+    li.appendChild(fb);
+  }
   var head = el('div', 'dish-head');
   head.appendChild(el('h3', 'dish-name', pick(it.name)));
-  if (it.price != null) head.appendChild(el('span', 'dish-price', fmtPrice(it.price)));
+  var box = el('span', 'precios'), lab = FORMATOS[it.formato] || [];
+  [it.p1, it.p2].forEach(function (p, i) {
+    if (!p) return;
+    var e = el('span', 'dish-price' + (p.texto || p.mercado ? ' precio-texto' : ''));
+    var l = it.formato === 'pizarra' ? t('hoy') : lab[i] ? t('f')[lab[i]] : '';
+    if (l && !p.mercado) e.appendChild(el('small', null, l + ' '));
+    e.append(fmt(p)); box.appendChild(e);
+  });
+  if (box.childNodes.length) head.appendChild(box);
   li.appendChild(head);
   var desc = pick(it.desc);
   if (desc) li.appendChild(el('p', 'dish-desc', desc));
+  var ex = pick(it.extra);
+  if (ex) { var xp = el('p', 'extra'); xp.appendChild(el('span', null, ex)); xp.appendChild(el('span', null, it.extraP ? fmt(it.extraP) : '')); li.appendChild(xp); }
   var meta = el('div', 'dish-meta');
   it.tags.forEach(function (g) { meta.appendChild(el('span', 'tag ' + g, t('tags')[g])); });
   if (it.al.length) {
@@ -514,6 +649,8 @@ function renderDish(it) {
     });
     meta.appendChild(btn); meta.appendChild(txt);
   }
+  if (it.pedir) meta.appendChild(el('span', 'sin-al', t('sinal')));
+  else if (it.ninguno) meta.appendChild(el('span', 'sin-al', t('ninguno')));
   li.appendChild(meta);
   return li;
 }
@@ -524,13 +661,25 @@ function render() {
   main.replaceChildren(); list.replaceChildren();
   data.forEach(function (s, i) {
     var id = 'sec-' + (i + 1), title = pick(s.name);
-    var sec = el('section', 'sec'); sec.id = id; sec.setAttribute('aria-labelledby', id + '-t');
+    var sec = el('section', 'sec' + (s.tipo === 'dia' || s.tipo === 'vinos' ? ' ' + s.tipo : '')); sec.id = id; sec.setAttribute('aria-labelledby', id + '-t');
     var h = el('h2', null, title); h.id = id + '-t'; sec.appendChild(h);
-    var ul = el('ul', 'dishes');
-    s.items.forEach(function (it) { ul.appendChild(renderDish(it)); });
+    var dib = (C.dibujos || {})[norm(s.name.ca).replace(/[^a-z0-9_]/g, '')];
+    if (dib) { var im = el('img'); im.src = 'dibujos/' + dib + '.webp'; im.alt = ''; im.width = im.height = 88; h.appendChild(im); }
+    var ul = el('ul', 'dishes'), g = '';
+    s.items.forEach(function (it) {
+      if (it.grupo && it.grupo !== g) { g = it.grupo; if (ul.childNodes.length) sec.appendChild(ul); sec.appendChild(el('h3', 'grupo', g)); ul = el('ul', 'dishes'); }
+      var row = renderDish(it);
+      if (it.grupo) { var n = row.querySelector('h3'); n.replaceWith(el('h4', 'dish-name', n.textContent)); }
+      ul.appendChild(row);
+    });
     sec.appendChild(ul); main.appendChild(sec);
     var li = el('li'), a = el('a', null, title); a.href = '#' + id; li.appendChild(a); list.appendChild(li);
   });
+  // repaso para quien monta la carta: ?revisar
+  if (avisos.length && new URLSearchParams(location.search).has('revisar')) {
+    var rv = el('section', 'revisar'); rv.appendChild(el('h2', null, 'Por revisar en la hoja (' + avisos.length + ')'));
+    var rl = el('ul'); avisos.forEach(function (a) { rl.appendChild(el('li', null, a)); }); rv.appendChild(rl); main.prepend(rv);
+  }
   // leyenda
   var lg = el('section', 'legend'); lg.setAttribute('aria-labelledby', 'leg-t');
   var h2 = el('h2', null, t('leyenda')); h2.id = 'leg-t'; lg.appendChild(h2);
@@ -550,7 +699,7 @@ function renderError() {
   var box = el('div', 'aviso'); box.setAttribute('role', 'alert');
   box.appendChild(el('h2', null, t('errT')));
   box.appendChild(el('p', null, t('errP')));
-  box.appendChild(telLink());
+  if (C.telefono) box.appendChild(telLink());
   main.appendChild(box);
 }
 

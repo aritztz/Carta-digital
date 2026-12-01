@@ -1,0 +1,33 @@
+visible,nombre_es,precio,precio_2,formato,alergenos,etiquetas,foto,desc_es,extra_es,extra_precio,seccion_es,nombre_ca,desc_ca,extra_ca,seccion_ca,nombre_en,desc_en,extra_en,seccion_en,grupo,tipo_seccion
+si,Pescado de lonja a la brasa,"29,00",,pizarra,pescado,,peix.webp,"La pieza del día, con patatas y limón",,,"Hoy, en la pizarra",Peix de llotja a la brasa,"La peça del dia, amb patates i llimona",,"Avui, a la pissarra",Chargrilled market fish,"Today’s catch, with potatoes and lemon",,Today’s board,,dia
+si,Arroz del día,segons mercat,,persona,,,,Pregúntanos de qué es hoy. Mínimo 2 personas,,,"Hoy, en la pizarra",Arròs del dia,Demana’ns de què és avui. Mínim 2 persones,,"Avui, a la pissarra",Rice of the day,Ask us about today’s rice. Minimum 2 people,,Today’s board,,dia
+si,Pan de coca con tomate,"4,20",,,gluten,vegano,,,,,Para picar,Pa de coca amb tomàquet,,,Per picar,Coca bread with tomato,,,To share,,
+si,Aceitunas partidas,"3,50",,,ninguno,vegano,,,,,Para picar,Olives trencades,,,Per picar,Cracked olives,,,To share,,
+si,Anchoas con mantequilla ahumada,"9,00","15,00",media_racion,"pescado, lacteos, gluten",,anxoves.webp,Sobre pan tostado,,,Para picar,Anxoves amb mantega fumada,Sobre pa torrat,,Per picar,Anchovies with smoked butter,On toast,,To share,,
+si,Patatas con salsa picante,"4,50","7,50",tapa_racion,huevo,"vegetariano, picante",,Y alioli de la casa,,,Para picar,Patates amb salsa picant,I allioli de la casa,,Per picar,Potatoes with spicy sauce,And house aioli,,To share,,
+si,Croqueta de sepia en su tinta,"2,80",,,"gluten, huevo, lacteos, moluscos",,croqueta.webp,Precio por unidad,,,Para picar,Croqueta de sípia amb la seva tinta,Preu per unitat,,Per picar,Cuttlefish ink croquette,Price per piece,,To share,,
+si,Mejillones a la crema,"11,50",,,"moluscos, lacteos",,musclos.webp,Con hierbas frescas,,,Para picar,Musclos a la crema,Amb herbes fresques,,Per picar,Mussels in cream,With fresh herbs,,To share,,
+si,"Tomate, cebolleta y ventresca","13,50",,,pescado,,,,,,De la huerta,"Tomàquet, ceba tendra i ventresca",,,De l’hort,"Tomato, spring onion and tuna belly",,,From the garden,,
+si,Escalivada con romesco,"10,50",,,"frutos_cascara, gluten",vegano,,"Berenjena, pimiento y cebolla a la brasa",,,De la huerta,Escalivada amb romesco,"Albergínia, pebrot i ceba a la brasa",,De l’hort,Roasted vegetables with romesco,"Chargrilled aubergine, pepper and onion",,From the garden,,
+si,Alcachofas con huevo,"12,00",,,huevo,vegetariano,carxofes.webp,"Confitadas, con huevos poco hechos",,,De la huerta,Carxofes amb ou,"Confitades, amb ous poc fets",,De l’hort,Artichokes with egg,"Confit, with soft eggs",,From the garden,,
+si,Sopa fría de temporada,,,,,,,Pregúntanos de qué es hoy,,,De la huerta,Sopa freda de temporada,Pregunta’ns de què és avui,,De l’hort,Seasonal cold soup,Ask us about today’s soup,,From the garden,,
+si,Arroz de gambas a la paella,"19,50",,persona,"crustaceos, moluscos, pescado",,arros.webp,Con sepia y fumet de pescado. Mínimo 2 personas,,,Arroces y fideos,Arròs de gambes a la paella,Amb sípia i fumet de peix. Mínim 2 persones,,Arrossos i fideus,Prawn rice from the pan,With cuttlefish and fish stock. Minimum 2 people,,Rice & noodles,,
+si,Arroz de huerta,"16,00",,persona,apio,vegano,,Verduras de temporada. Mínimo 2 personas,,,Arroces y fideos,Arròs d’hort,Verdures de temporada. Mínim 2 persones,,Arrossos i fideus,Garden rice,Seasonal vegetables. Minimum 2 people,,Rice & noodles,,
+si,Fideos rossejats,"17,50",,,"gluten, crustaceos, moluscos, pescado, huevo",,fideus.webp,"Con gambas, mejillones y almejas. Alioli aparte",Con cigalas,+6,Arroces y fideos,Fideus rossejats,"Amb gambes, musclos i cloïsses. Allioli a part",Amb escamarlans,Arrossos i fideus,Toasted noodles,"With prawns, mussels and clams. Aioli on the side",With langoustines,Rice & noodles,,
+si,Pulpo a la brasa,"21,50",,,moluscos,,pop.webp,"Sobre patata dorada, con cebollino",,,Mar y brasa,Pop a la brasa,"Sobre patata rossa, amb cibulet",,Mar i brasa,Chargrilled octopus,"On golden potato, with chives",,Sea & grill,,
+si,Calamar con cebolla,"18,00",,,moluscos,,,,,,Mar y brasa,Calamar amb ceba,,,Mar i brasa,Squid with onion,,,Sea & grill,,
+si,Parrillada para compartir,"38,00",,,sulfitos,,graella.webp,"Ternera, salchichas, zanahorias y naranja a la brasa",Con brochetas de verduras,+4,Mar y brasa,Graellada per compartir,"Vedella, salsitxes, pastanagues i taronja a la brasa",Amb broquetes de verdures,Mar i brasa,Grill to share,"Beef, sausages, carrots and orange from the grill",With vegetable skewers,Sea & grill,,
+si,Canelones de asado,"14,50",,,"gluten, lacteos, huevo, apio",,,Bechamel ligera,,,Mar y brasa,Canelons de rostit,Beixamel lleugera,,Mar i brasa,Roast meat cannelloni,Light béchamel,,Sea & grill,,
+si,Crema quemada,"5,80",,,"huevo, lacteos",vegetariano,crema.webp,,,,Postres,Crema cremada,,,Postres,Burnt cream,,,Desserts,,
+si,"Chocolate, aceite y sal","6,20",,,"gluten, soja",vegano,,Con pan tostado,,,Postres,"Xocolata, oli i sal",Amb pa torrat,,Postres,"Chocolate, olive oil and salt",With toast,,Desserts,,
+si,Avellanas y miel,"6,50",,,"lacteos, frutos_cascara",vegetariano,,Helado de avellana y mató,,,Postres,Avellanes i mel,Gelat d’avellana i mató,,Postres,Hazelnuts and honey,Hazelnut ice cream and fresh cheese,,Desserts,,
+si,Fruta de temporada,"4,80",,,ninguno,vegano,,,,,Postres,Fruita de temporada,,,Postres,Seasonal fruit,,,Desserts,,
+si,Agua,"2,00","3,20",50cl_1l,ninguno,,,,,,Bebidas,Aigua,,,Begudes,Water,,,Drinks,,
+si,Caña,"2,60",,,gluten,,,,,,Bebidas,Canya,,,Begudes,Draught beer,,,Drinks,,
+si,Vermut de la casa,"3,80",,,sulfitos,,vermut.webp,Con aceitunas,,,Bebidas,Vermut de la casa,Amb olives,,Begudes,House vermouth,With olives,,Drinks,,
+si,Blanco de la casa,"3,20","15,00",copa_botella,sulfitos,,,Macabeo,,,Vinos,Blanc de la casa,Macabeu,,Vins,House white,Macabeu,,Wines,DO Tarragona,vinos
+si,Rosado de la casa,"3,20","15,00",copa_botella,sulfitos,,,Tempranillo,,,Vinos,Rosat de la casa,Ull de llebre,,Vins,House rosé,Tempranillo,,Wines,DO Tarragona,vinos
+si,Tinto joven,"3,90","19,00",copa_botella,sulfitos,,,Garnacha y cariñena,,,Vinos,Negre jove,Garnatxa i carinyena,,Vins,Young red,Grenache and Carignan,,Wines,DO Montsant,vinos
+si,Tinto de guarda,"38,00",,botella,sulfitos,,,Cariñena de viña vieja,,,Vinos,Negre de guarda,Carinyena de vinya vella,,Vins,Aged red,Old-vine Carignan,,Wines,DOQ Priorat,vinos
+si,Garnacha blanca,"3,80","18,00",copa_botella,sulfitos,,,,,,Vinos,Garnatxa blanca,,,Vins,White Grenache,,,Wines,DO Terra Alta,vinos
+si,Brut nature reserva,"4,50","22,00",copa_botella,sulfitos,,,"Macabeo, xarel·lo y parellada",,,Vinos,Brut nature reserva,"Macabeu, xarel·lo i parellada",,Vins,Brut nature reserva,"Macabeu, xarel·lo and parellada",,Wines,DO Cava,vinos
